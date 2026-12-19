@@ -1,12 +1,3 @@
-// Record.h — one entry in a patient's file, and the abstract base that makes
-// the billing layer simple.
-//
-// A visit to the clinic and a stay in a ward are both records: same patient,
-// same doctor, same date, same diagnosis. What differs is how they are
-// described and how much they cost. The billing code should not care which is
-// which — it asks every record for its fee() and adds them up. That is only
-// possible if fee() is virtual and defined once in the base as a promise.
-
 #pragma once
 
 #include <string>
@@ -21,16 +12,14 @@ public:
     int doctorId() const { return doctorId_; }
     const std::string& date() const { return date_; }
     const std::string& diagnosis() const { return diagnosis_; }
-    std::string number() const;                       // "R-0003"
+    std::string number() const;
 
-    // Pure virtual: a record with no kind, no description and no price is not
-    // a record anybody can bill, so MedicalRecord cannot be instantiated.
     virtual std::string kind() const = 0;
     virtual std::string describe() const = 0;
     virtual double fee() const = 0;
 
 protected:
-    std::string header() const;   // the part every record line shares
+    std::string header() const;
 
 private:
     int id_;

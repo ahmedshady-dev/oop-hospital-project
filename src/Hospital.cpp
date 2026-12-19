@@ -7,8 +7,6 @@
 
 Hospital::Hospital() { seedSampleData(); }
 
-/* ---- sample data ------------------------------------------------------- */
-
 void Hospital::seedSampleData() {
     people_.push_back(std::make_unique<Doctor>(1, "Dr. Hala Mansour", "0100 111 2233",
                                                "Internal medicine", "Cardiology", 350.0));
@@ -35,12 +33,10 @@ void Hospital::seedSampleData() {
                                                          350.0, 480.0));
 }
 
-/* ---- lookups ----------------------------------------------------------- */
-
 const Doctor* Hospital::findDoctor(int id) const {
     for (const auto& person : people_) {
         if (person->id() != id) continue;
-        return dynamic_cast<const Doctor*>(person.get());   // null if it is not a doctor
+        return dynamic_cast<const Doctor*>(person.get());
     }
     return nullptr;
 }
@@ -80,7 +76,7 @@ int Hospital::nextAppointmentId() const {
 
 bool Hospital::doctorIsBooked(int doctorId, const std::string& date, const std::string& time) const {
     for (const auto& appointment : appointments_) {
-        if (appointment.status == "cancelled") continue;    // a cancelled slot is free again
+        if (appointment.status == "cancelled") continue;
         if (appointment.doctorId == doctorId && appointment.date == date &&
             appointment.time == time) {
             return true;
@@ -89,12 +85,9 @@ bool Hospital::doctorIsBooked(int doctorId, const std::string& date, const std::
     return false;
 }
 
-/* ---- printing (all through the base classes) --------------------------- */
-
 void Hospital::printPeople(std::ostream& out) const {
     for (const auto& person : people_) {
-        // person is a Person*; describe() is the override that belongs to the
-        // real object, chosen at run time.
+
         out << "  " << person->describe() << '\n';
     }
 }
@@ -137,8 +130,6 @@ void Hospital::printBilling(std::ostream& out) const {
     out << "  " << pad("Total", 20) << pad(std::to_string(records_.size()), 8) << money(sum)
         << '\n';
 }
-
-/* ---- the rules --------------------------------------------------------- */
 
 Hospital::Result Hospital::bookAppointment(int patientId, int doctorId, const std::string& date,
                                           const std::string& time, const std::string& reason) {
@@ -222,20 +213,18 @@ Hospital::Result Hospital::admitInpatient(int patientId, int doctorId, const std
     return {true, "record " + findRecord(id)->number() + " added", id};
 }
 
-/* ---- money ------------------------------------------------------------- */
-
 double Hospital::totalRevenue() const {
     double sum = 0;
-    for (const auto& record : records_) sum += record->fee();   // virtual call
+    for (const auto& record : records_) sum += record->fee();
     return sum;
 }
 
 std::map<std::string, std::pair<int, double>> Hospital::billingByKind() const {
     std::map<std::string, std::pair<int, double>> totals;
     for (const auto& record : records_) {
-        auto& entry = totals[record->kind()];    // virtual call decides the bucket
+        auto& entry = totals[record->kind()];
         entry.first += 1;
-        entry.second += record->fee();           // and the amount
+        entry.second += record->fee();
     }
     return totals;
 }

@@ -1,13 +1,3 @@
-// main.cpp — the console front end.
-//
-// It reads what the user types, calls the Hospital class, and prints the
-// answer. Nothing here decides anything about the data; all of that is in
-// Hospital.cpp, and all of the shapes of the data are in Person.h and
-// Record.h.
-//
-//   ./hospital            open the menu
-//   ./hospital --demo     run the scripted walkthrough used in the discussion
-
 #include <cstdlib>
 #include <iostream>
 #include <string>
@@ -34,7 +24,7 @@ int askInt(const std::string& label, int low, int high) {
             const int value = std::stoi(line);
             if (value >= low && value <= high) return value;
         } catch (const std::exception&) {
-            // not a number: ask again
+
         }
         std::cout << "  type a number between " << low << " and " << high << "\n";
     }
@@ -47,7 +37,7 @@ double askAmount(const std::string& label, double low, double high) {
             const double value = std::stod(line);
             if (value >= low && value <= high) return value;
         } catch (const std::exception&) {
-            // not a number: ask again
+
         }
         std::cout << "  type a number between " << low << " and " << high << "\n";
     }
@@ -57,8 +47,6 @@ void heading(const std::string& title) {
     std::cout << "\n" << title << "\n";
     std::cout << std::string(title.size(), '-') << "\n";
 }
-
-/* ---- the scripted walkthrough ------------------------------------------ */
 
 void demo(Hospital& hospital) {
     heading("1. One list of people, three different classes");
@@ -90,8 +78,6 @@ void demo(Hospital& hospital) {
     hospital.printBilling(std::cout);
     std::cout << "\n  total revenue: " << money(hospital.totalRevenue()) << "\n";
 }
-
-/* ---- the menu ---------------------------------------------------------- */
 
 void showMenu() {
     std::cout << "\nNour Clinic — records and billing\n"
@@ -182,7 +168,7 @@ void interactive(Hospital& hospital) {
     }
 }
 
-}  // namespace
+}
 
 int main(int argc, char** argv) {
     Hospital hospital;

@@ -62,8 +62,13 @@ src/Record.h        MedicalRecord, OutpatientVisit, InpatientStay
 src/Hospital.h      Appointment and Hospital — the rules and the money
 src/format.h        date/time checks and the money format
 src/main.cpp        the menu and the scripted demo
+hospital_single.cpp the same program in one file, for an online compiler
 OOP-EXPLAIN-AR.md   the explanation for the discussion (Egyptian Arabic),
                     including a suggested split of the work across five members
 ```
 
 `OOP-EXPLAIN-AR.pdf` is the same explanation laid out for reading on a phone.
+
+`hospital_single.cpp` is the whole program joined into one file, with no
+headers and no Makefile: `g++ -std=c++17 hospital_single.cpp -o hospital`,
+then `./hospital` or `./hospital --demo`.

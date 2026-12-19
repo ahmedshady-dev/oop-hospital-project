@@ -1,12 +1,3 @@
-// Hospital.h — the records layer. It owns the people, the appointments and the
-// medical records, and it is the only place that knows the rules.
-//
-// The two vectors of unique_ptr are the point of the whole exercise:
-//   people_   holds Doctors, Nurses and Patients together, as Person
-//   records_  holds OutpatientVisits and InpatientStays together, as MedicalRecord
-// Everything that walks those lists works through the base class and lets the
-// virtual functions decide what to print and what to charge.
-
 #pragma once
 
 #include <map>
@@ -25,7 +16,7 @@ struct Appointment {
     std::string date;
     std::string time;
     std::string reason;
-    std::string status = "scheduled";   // scheduled | seen | cancelled
+    std::string status = "scheduled";
 };
 
 class Hospital {
@@ -36,7 +27,7 @@ public:
         int id = 0;
     };
 
-    Hospital();                          // starts with a small sample hospital
+    Hospital();
 
     const std::vector<std::unique_ptr<Person>>& people() const { return people_; }
     const std::vector<std::unique_ptr<MedicalRecord>>& records() const { return records_; }

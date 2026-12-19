@@ -13,9 +13,7 @@ std::string digits4(int value) {
     return text;
 }
 
-}  // namespace
-
-/* ---- MedicalRecord ----------------------------------------------------- */
+}
 
 MedicalRecord::MedicalRecord(int id, int patientId, int doctorId, std::string date,
                              std::string diagnosis)
@@ -32,8 +30,6 @@ std::string MedicalRecord::header() const {
            digits4(doctorId_);
 }
 
-/* ---- OutpatientVisit --------------------------------------------------- */
-
 OutpatientVisit::OutpatientVisit(int id, int patientId, int doctorId, std::string date,
                                  std::string diagnosis, double consultationFee, double labCost)
     : MedicalRecord(id, patientId, doctorId, std::move(date), std::move(diagnosis)),
@@ -48,8 +44,6 @@ std::string OutpatientVisit::describe() const {
            " | visit " + money(consultationFee_) + " + labs " + money(labCost_) +
            " = " + money(fee());
 }
-
-/* ---- InpatientStay ----------------------------------------------------- */
 
 InpatientStay::InpatientStay(int id, int patientId, int doctorId, std::string date,
                              std::string diagnosis, std::string ward, int nights,

@@ -5,15 +5,11 @@
 
 #include "format.h"
 
-/* ---- Person ------------------------------------------------------------ */
-
 Person::Person(int id, std::string name, std::string phone)
     : id_(id), name_(trimmed(name)), phone_(trimmed(phone)) {
     if (name_.empty()) throw std::invalid_argument("a person needs a name");
     if (phone_.empty()) phone_ = "no phone";
 }
-
-/* ---- Staff ------------------------------------------------------------- */
 
 Staff::Staff(int id, std::string name, std::string phone, std::string department)
     : Person(id, std::move(name), std::move(phone)), department_(trimmed(department)) {
@@ -21,12 +17,10 @@ Staff::Staff(int id, std::string name, std::string phone, std::string department
 }
 
 std::string Staff::describe() const {
-    // role() and monthlySalary() are resolved at run time, on the real object.
+
     return pad(role(), 8) + " #" + std::to_string(id()) + "  " + pad(name(), 20) +
            " | " + pad(department_, 18) + " | salary " + money(monthlySalary());
 }
-
-/* ---- Doctor ------------------------------------------------------------ */
 
 Doctor::Doctor(int id, std::string name, std::string phone, std::string department,
                std::string specialty, double consultationFee)
@@ -40,8 +34,6 @@ std::string Doctor::describe() const {
     return Staff::describe() + " | " + pad(specialty_, 16) +
            " | visit " + money(consultationFee_);
 }
-
-/* ---- Nurse ------------------------------------------------------------- */
 
 Nurse::Nurse(int id, std::string name, std::string phone, std::string department,
              std::string shift, int yearsOfService)
@@ -57,8 +49,6 @@ std::string Nurse::describe() const {
     return Staff::describe() + " | " + pad(shift_ + " shift", 14) + " | " +
            std::to_string(yearsOfService_) + " years here";
 }
-
-/* ---- Patient ----------------------------------------------------------- */
 
 Patient::Patient(int id, std::string name, std::string phone, int age, std::string bloodType)
     : Person(id, std::move(name), std::move(phone)), age_(age), bloodType_(trimmed(bloodType)) {

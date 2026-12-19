@@ -23,7 +23,7 @@ bool allDigits(const std::string& text) {
     return true;
 }
 
-}  // namespace
+}
 
 std::string trimmed(const std::string& text) {
     const auto begin = text.find_first_not_of(" \t\r\n");
