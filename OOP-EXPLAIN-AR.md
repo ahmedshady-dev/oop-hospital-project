@@ -39,15 +39,15 @@
 `Person` فيه:
 
 ```cpp
-virtual std::string role() const = 0;
-virtual std::string describe() const = 0;
+virtual string role() const = 0;
+virtual string describe() const = 0;
 ```
 
 و`MedicalRecord` فيه:
 
 ```cpp
-virtual std::string kind() const = 0;
-virtual std::string describe() const = 0;
+virtual string kind() const = 0;
+virtual string describe() const = 0;
 virtual double fee() const = 0;
 ```
 
@@ -64,7 +64,7 @@ virtual double monthlySalary() const = 0;
 القايمة اللي فيها كل الناس نوعها واحد:
 
 ```cpp
-std::vector<std::unique_ptr<Person>> people_;
+vector<unique_ptr<Person>> people_;
 ```
 
 وجواها `Doctor` و `Nurse` و `Patient` مع بعض. لما بلف عليها وأنادي `describe()`، اللي بيتنفّذ هو نسخة الكلاس الحقيقي، فكل واحد بيطبع سطره بطريقته. نفس الحكاية في السجلات: `records_` فيها النوعين، و`totalRevenue()` بتجمع `fee()` من غير ما تسأل السطر ده زيارة ولا إقامة، و`billingByKind()` بتستخدم `kind()` تجمّع كل نوع لوحده.
