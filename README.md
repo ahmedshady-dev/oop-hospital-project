@@ -1,17 +1,14 @@
-# Hospital Management System
+# مشروع إدارة المستشفى
 
-A C++17 console program for managing basic hospital records and operations.
+عامل نسختين بنفس فكرة الـ OOP: نسخة تيرمنال بـ C++17، ونسخة GUI بـ Qt Widgets.
 
-## Build
+## نسخة التيرمنال
 
 ```sh
 g++ -std=c++17 hospital.cpp -o hospital
-```
-
-## Run
-
-```sh
 ./hospital
 ```
 
-The program opens its interactive menu in the terminal.
+## نسخة Qt
+
+افتح `qt-gui/hospital_qt.pro` في Qt Creator، اختار الـ Kit المناسب واضغط Run (`Ctrl+R`). لازم Qt Widgets تكون متسطبة.
